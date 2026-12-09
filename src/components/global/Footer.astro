@@ -2,6 +2,7 @@
 import Icon from "@/components/media/Icon.astro";
 import logo from "@/assets/logo/logo.svg";
 import { SITE_NAME } from "@/consts.ts";
+import { withBase } from "@/utils/url.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -15,18 +16,18 @@ const { render = true } = Astro.props;
   <footer class="footer_wrap">
     <div class="footer_inner">
       <div class="footer_top">
-        <a class="footer_logo" href="/" aria-label={SITE_NAME}>
+        <a class="footer_logo" href={withBase("/")} aria-label={SITE_NAME}>
           <Icon src={logo} variant="full-width" />
         </a>
         <nav aria-label="Footer">
           <ul class="footer_links">
             <li>
-              <a class="footer_link" href="/">
+              <a class="footer_link" href={withBase("/")}>
                 Home
               </a>
             </li>
             <li>
-              <a class="footer_link" href="/example-components">
+              <a class="footer_link" href={withBase("/example-components")}>
                 Example Components
               </a>
             </li>

@@ -4,11 +4,21 @@ import sitemap from "@astrojs/sitemap";
 import { SITE_URL } from "./src/consts.ts";
 import { isNoindexRoute } from "./src/utils/seo.ts";
 
+/* GitHub Pages builds set SITE and BASE_PATH (see .github/workflows/deploy.yml). */
+const SITE = process.env.SITE || SITE_URL;
+const BASE_PATH = process.env.BASE_PATH || "/";
+/** @param {string} pathname */
+const stripBase = (pathname) =>
+  BASE_PATH !== "/" && pathname.startsWith(BASE_PATH)
+    ? pathname.slice(BASE_PATH.length) || "/"
+    : pathname;
+
 export default defineConfig({
-  site: SITE_URL,
+  site: SITE,
+  base: BASE_PATH,
   integrations: [
     sitemap({
-      filter: (page) => !isNoindexRoute(new URL(page).pathname),
+      filter: (page) => !isNoindexRoute(stripBase(new URL(page).pathname)),
     }),
   ],
   fonts: [

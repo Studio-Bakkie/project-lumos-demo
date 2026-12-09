@@ -3,6 +3,7 @@ import Icon from "@/components/media/Icon.astro";
 import NavLink from "@/components/global/NavLink.astro";
 import logo from "@/assets/logo/logo.svg";
 import { SITE_NAME } from "@/consts.ts";
+import { withBase } from "@/utils/url.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -17,7 +18,7 @@ const { render = true, navOverlap = false } = Astro.props;
 {render && (
   <header class:list={["nav_wrap", navOverlap && "nav-overlap"]}>
     <div class="nav_inner">
-      <a class="nav_logo" href="/" aria-label={SITE_NAME}>
+      <a class="nav_logo" href={withBase("/")} aria-label={SITE_NAME}>
         <Icon src={logo} variant="full-width" />
       </a>
       <button

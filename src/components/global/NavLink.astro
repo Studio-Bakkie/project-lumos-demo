@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { slotContent } from "@/utils/slots.ts";
+import { withBase } from "@/utils/url.ts";
 
 type Props = HTMLAttributes<"a"> & {
   /** Set to `false` to omit the component. */
@@ -9,7 +10,8 @@ type Props = HTMLAttributes<"a"> & {
   href: string;
 };
 
-const { render = true, href, class: className, ...rest } = Astro.props;
+const { render = true, href: rawHref, class: className, ...rest } = Astro.props;
+const href = withBase(rawHref);
 
 /** Marks the link for the page being viewed. Trailing slashes are ignored. */
 const current =

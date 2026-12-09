@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from "@/consts.ts";
 import { isNoindexRoute } from "@/utils/seo.ts";
+import { stripBase, withBase } from "@/utils/url.ts";
 import type { SeoProps } from "@/types.ts";
 
 type Props = SeoProps;
@@ -16,11 +17,11 @@ const {
   schema,
 } = Astro.props;
 
-const isNoindex = noindex ?? isNoindexRoute(Astro.url.pathname);
+const isNoindex = noindex ?? isNoindexRoute(stripBase(Astro.url.pathname));
 
 const pageTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const socialImage = new URL(image, Astro.site);
+const socialImage = new URL(withBase(image), Astro.site);
 
 const isArticle = schemaType === "Article" || schemaType === "BlogPosting";
 
@@ -33,7 +34,7 @@ const defaultSchema = {
   isPartOf: {
     "@type": "WebSite",
     name: SITE_NAME,
-    url: new URL("/", Astro.site ?? SITE_URL).href,
+    url: new URL(withBase("/"), Astro.site ?? SITE_URL).href,
   },
   ...(isArticle && { headline: title ?? SITE_NAME, image: socialImage.href }),
 };
@@ -71,8 +72,8 @@ const jsonLd = schemaItems.map((item) =>
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" href="/favicon.ico" />
+<link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+<link rel="icon" href={withBase("/favicon.ico")} />
 {jsonLd.map((json) => (
   <script type="application/ld+json" set:html={json} />
 ))}
