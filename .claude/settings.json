@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "additionalDirectories": [
+      "../multi-mind/organization-mind"
+    ],
+    "deny": [
+      "Edit(../multi-mind/**)",
+      "Write(../multi-mind/**)"
+    ]
+  }
+}
