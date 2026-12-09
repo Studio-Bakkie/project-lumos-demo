@@ -35,6 +35,7 @@ import arrow from "@/assets/icons/arrow.svg";
 import play from "@/assets/icons/play.svg";
 import close from "@/assets/icons/close.svg";
 import check from "@/assets/icons/check.svg";
+import { withBase } from "@/utils/url.ts";
 
 const heading = "We build things that help people work smarter";
 const text =
@@ -717,7 +718,7 @@ const text =
         </ul>
         <blockquote>A pull quote, styled from the parent.</blockquote>
         <p>
-          A closing paragraph with <a href="/">a link</a> inside it.
+          A closing paragraph with <a href={withBase("/")}>a link</a> inside it.
         </p>
       </RichText>
     </ContentWrapper>
